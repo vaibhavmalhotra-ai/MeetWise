@@ -16,18 +16,27 @@ class TranscriptError(ValueError):
 _LINE = re.compile(r"^\s*([^:\n]{1,80}):\s*(.+?)\s*$")
 
 
-def _build_turns(meeting_id: str, pairs: list[tuple[str, str]]) -> list[Turn]:
+def _build_turns(
+    meeting_id: str, pairs: list[tuple[str, str]], source_indices: list[int] | None = None
+) -> list[Turn]:
+    """Build turns with offsets into `Meeting.full_text`.
+
+    If `source_indices` is given, turn IDs use the source position (so IDs stay aligned with
+    dataset annotations even when empty turns are skipped); otherwise they use the turn index.
+    """
     turns: list[Turn] = []
     offset = 0
     for i, (speaker, text) in enumerate(pairs):
+        src = source_indices[i] if source_indices is not None else None
         turns.append(
             Turn(
-                turn_id=f"{meeting_id}-t{i:04d}",
+                turn_id=f"{meeting_id}-t{(i if src is None else src):04d}",
                 index=i,
                 speaker=speaker,
                 text=text,
                 char_start=offset,
                 char_end=offset + len(text),
+                source_index=src,
             )
         )
         offset += len(text) + 1  # "\n" separator, matches Meeting.full_text
@@ -64,13 +73,18 @@ def parse_qmsum(meeting_id: str, data: dict[str, Any] | str) -> Meeting:
     if not items:
         raise TranscriptError("No 'meeting_transcripts' list found.")
     pairs: list[tuple[str, str]] = []
+    sources: list[int] = []
     for i, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise TranscriptError(f"Turn {i} is not an object.")
         speaker = (item.get("speaker") or "").strip()
         content = (item.get("content") or "").strip()
         if not speaker:
             raise TranscriptError(f"Turn {i} is missing a speaker.")
         if content:
             pairs.append((speaker, content))
+            sources.append(i)
     if not pairs:
         raise TranscriptError("All turns are empty.")
-    return Meeting(meeting_id=meeting_id, source="qmsum", turns=_build_turns(meeting_id, pairs))
+    turns = _build_turns(meeting_id, pairs, source_indices=sources)
+    return Meeting(meeting_id=meeting_id, source="qmsum", turns=turns)

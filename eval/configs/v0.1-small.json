@@ -1,0 +1,16 @@
+{
+  "name": "v0.1-small",
+  "split": "test",
+  "meeting_ids": [
+    "Bed016",
+    "ES2004a",
+    "education_17"
+  ],
+  "systems": [
+    "lexical",
+    "B0"
+  ],
+  "max_queries_per_meeting": null,
+  "lexical_k": 10,
+  "lexical_words": 120
+}
