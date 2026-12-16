@@ -14,6 +14,11 @@ class Turn(BaseModel):
     text: str
     char_start: int = Field(description="Offset of this turn in the meeting's concatenated text")
     char_end: int
+    source_index: int | None = Field(
+        default=None,
+        description="Position in the source file (QMSum: index in meeting_transcripts, "
+        "which relevant_text_span refers to). None for uploads.",
+    )
 
 
 class Meeting(BaseModel):

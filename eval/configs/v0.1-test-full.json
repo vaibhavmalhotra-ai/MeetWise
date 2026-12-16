@@ -1,0 +1,12 @@
+{
+  "name": "v0.1-test-full",
+  "split": "test",
+  "meeting_ids": null,
+  "systems": [
+    "lexical",
+    "B0"
+  ],
+  "max_queries_per_meeting": null,
+  "lexical_k": 10,
+  "lexical_words": 120
+}

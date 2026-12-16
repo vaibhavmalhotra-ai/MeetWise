@@ -157,11 +157,11 @@ flowchart LR
 
 | System | Description | Role |
 |---|---|---|
-| **B0: Single-shot summary** | Whole transcript (truncated to the context limit) + query → LLM → free-text summary and action items. No retrieval, no citations, no validators. | Baseline |
-| **B1: Passage-grounded summary** | Hybrid retrieval over turn chunks → LLM with structured JSON output, mandatory turn-ID citations, citation validator and owner/date guard. | Improved pipeline |
+| **B0: Single-shot summary** | Whole transcript (cut at a fixed size if too long) + query → one LLM call → JSON summary, decisions and action items that cite turn IDs. No retrieval. Turn IDs are checked and the owner/date guard is applied; the raw LLM output is kept so unsupported owners/dates can be counted. | Baseline |
+| **B1: Passage-grounded summary** | Hybrid retrieval over turn chunks → LLM sees only retrieved passages, with structured JSON output, mandatory turn-ID citations, citation validator and owner/date guard. | Improved pipeline |
 | **B2: Review-assisted workflow** | B1 + utterance classification + review queue; flagged items are approved or corrected by a human before becoming confirmed. | Improved product design |
 
-All three use the same LLM and the same prompts where possible, so differences come from grounding and review, not model choice. A lexical extractive baseline (BM25 top-k turns as the "summary") is reported as a sanity floor for ROUGE.
+All three use the same LLM (Claude Haiku 5.5, `claude-haiku-5-5`, chosen 2026-12-16) and the same prompts where possible, so differences come from grounding and review, not model choice. A lexical extractive baseline (BM25 top-k turns as the "summary") is reported as a sanity floor for ROUGE.
 
 ## 8. Evaluation plan
 
