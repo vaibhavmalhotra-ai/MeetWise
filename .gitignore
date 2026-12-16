@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Data: never commit dataset copies or private uploads
+data/*
+!data/README.md
+!data/labels/
+data/labels/*
+!data/labels/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+cache/
+logs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
