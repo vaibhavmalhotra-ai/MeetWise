@@ -4,6 +4,20 @@ Updated at least weekly. Each entry records what was completed, who contributed,
 
 ---
 
+## 2026-12-16 (Week 1, update): Roles agreed
+
+**Decision**
+- Working role split agreed (proposal § 12):
+  - Vaibhav: backend and data (ingest, DB schema and versioning, FastAPI, CI, releases)
+  - Anna Kachkaeva: AI pipeline (chunking, hybrid retrieval, prompts and structured outputs, utterance classifier, owner/date guard)
+  - Oleg Rublevskii: UI and evaluation (Streamlit workspace, evidence viewer, review queue, export, label set, usability review, evaluation report)
+- Roles may change later if members want to take on other work; any change gets a dated entry here and an update to proposal § 12.
+
+**Links**
+- Proposal and skeleton merged in [#1](https://github.com/vaibhavmalhotra-ai/MeetWise/pull/1).
+
+---
+
 ## 2026-12-16 (Week 1)
 
 **Completed**

@@ -1,6 +1,6 @@
 # MeetWise: Evidence-Linked Meeting Intelligence
 
-**Project proposal** · DSC 120B GenAI Projects, Project 2 · Version 0.1 (draft) · 2026-12-16
+**Project proposal** · DSC 120B GenAI Projects, Project 2 · Version 0.2 · 2026-12-16
 
 Team: Vaibhav Malhotra, Anna Kachkaeva, Oleg Rublevskii
 
@@ -239,11 +239,11 @@ Each release gets a short changelog and a reproducible demo or test run. `PROGRE
 | Uneven contribution / integration late | Medium | High | Weekly PROGRESS.md, PR reviews by another member, integration at v0.2 not at the end |
 | Private data leaks via uploads or logs | Low | High | No transcript text in logs; uploads git-ignored; `.env` never committed |
 
-## 12. Team responsibilities (DRAFT, roles not final)
+## 12. Team responsibilities (agreed 2026-12-16, may change)
 
-> This split is a **proposal for discussion**. Every member reviews others' PRs and must be able to explain the whole system.
+> Agreed on 2026-12-16 as the working split. It **can change later** if members want to take on other roles or the project's needs shift. Any change is recorded in a dated PROGRESS.md entry and in this section. Every member reviews others' PRs and must be able to explain the whole system.
 
-| Member | Primary ownership (draft) | Secondary |
+| Member | Primary ownership | Secondary |
 |---|---|---|
 | **Vaibhav Malhotra** | Backend and data: ingest/parsers, DB schema and versioning, FastAPI, CI, release tagging | Evaluation harness |
 | **Anna Kachkaeva** | AI pipeline: chunking, hybrid retrieval, prompts and structured outputs, utterance classifier, owner/date guard | Label set |
